@@ -1,0 +1,86 @@
+@import '@fontsource-variable/hanken-grotesk';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Instrument-panel palette: slate ink on cool chart paper, colour reserved for state. */
+  --color-paper: #f4f7f8;
+  --color-sheet: #ffffff;
+  --color-ink: #15232e;
+  --color-ink-soft: #4c5d69;
+  --color-ink-faint: #7d8c96;
+  --color-rule: #d8e0e5;
+  --color-grid: #e7edf0;
+  --color-up: #1d7f55;
+  --color-down: #c2343d;
+  --color-down-soft: #f8e1e2;
+  --color-wait: #93600f;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+/* Chart-paper grid behind traces and charts. */
+.chart-paper {
+  background-color: var(--color-sheet);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: -1px -1px;
+}
+
+/* The one orchestrated motion: the header trace sweeps in on load, like a monitor drawing a beat. */
+@keyframes trace-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.trace-draw {
+  animation: trace-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes down-beat {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-down) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+.down-beat {
+  animation: down-beat 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-draw,
+  .down-beat {
+    animation: none;
+  }
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--color-ink) 40%, transparent);
+}

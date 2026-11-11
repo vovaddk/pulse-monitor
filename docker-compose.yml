@@ -1,0 +1,15 @@
+services:
+  pulse:
+    build: .
+    ports:
+      # Published on the host's loopback only, because the API has no authentication.
+      # Put a reverse proxy with auth in front, or change to "3001:3001" on a trusted network.
+      - "127.0.0.1:3001:3001"
+    environment:
+      RETENTION_DAYS: "30"
+    volumes:
+      - pulse-data:/data
+    restart: unless-stopped
+
+volumes:
+  pulse-data:
