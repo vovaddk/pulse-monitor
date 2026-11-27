@@ -94,7 +94,7 @@ docker compose up -d --build
 docker compose exec pulse node server/dist/seed.js && docker compose restart pulse
 ```
 
-The database lives in the `pulse-data` volume at `/data/pulse.db`. Inside the container the app listens on all interfaces (`HOST=0.0.0.0`), but the compose file publishes the port on the host's loopback only (`127.0.0.1:3001`). The Docker setup has not been verified with a real build yet.
+The database lives in the `pulse-data` volume at `/data/pulse.db`. Inside the container the app listens on all interfaces (`HOST=0.0.0.0`), but the compose file publishes the port on the host's loopback only (`127.0.0.1:3001`). CI builds the image and checks that the container answers on `/api/health` (the `docker` job in `.github/workflows/ci.yml`).
 
 ### Configuration
 

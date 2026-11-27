@@ -19,3 +19,19 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build image
+        run: docker build -t pulse-monitor:ci .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name pulse-monitor -p 3001:3001 -v pulse-monitor-data:/data pulse-monitor:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3001/api/health > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3001/api/health > /dev/null || { docker logs pulse-monitor; exit 1; }
+          docker logs pulse-monitor
